@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-agent-cli"
+version = "0.1.0"
+description = "Minimal agentic AI coding workflow with human-in-the-loop"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "openai>=1.0.0",
+    "typer>=0.9.0",
+    "rich>=13.0.0",
+]
+
+[project.scripts]
+ai-agent = "ai_agent_cli.cli.main:app"
+
+[tool.setuptools]
+packages = ["ai_agent_cli", "ai_agent_cli.cli", "ai_agent_cli.agents", "ai_agent_cli.core", "ai_agent_cli.tools"]
+
+[tool.setuptools.package-dir]
+ai_agent_cli = "."
